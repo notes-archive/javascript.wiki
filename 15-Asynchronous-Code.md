@@ -64,39 +64,34 @@ Once the browser finishes of setTimeOut it asks JS to run that callback . It pla
 
 The reason why we can do things concurrently is that browser is more than just runtime.
 
-<img
-  alt="Async code behind the scenes"
-  src={useBaseUrl("assets/asyncArchitecture.png")}
-/>
+![img](https://i.imgur.com/0ezmrxc.png)
 
 This diagram basically looks identical to Node, instead of Web apis we have c++ apis(coz browser is implemented in c++) and the threading being hidden from us is by c++.
 
-<img alt="concurrency" src={useBaseUrl("assets/concurrency1.png")} />
+![conc1](https://i.imgur.com/fqgTJSW.png)
 
 The setTimeOut api is provided by browser. It doesnt live in V8 source, its the extra we are getting in the environment we are running the javascript
 
-<img alt="concurrency" src={useBaseUrl("assets/concurrency2.png")} />
+![con2](https://i.imgur.com/9t3s16V.png)
 
 Now that setTimeOut is out of call stack we can execute other lines of code.
 
-<img alt="concurrency" src={useBaseUrl("assets/concurrency3.png")} />
-
+![con3](https://i.imgur.com/M7419eD.png)
 The timer in web api cant just start modifying our code, it cant chuck stuff on to the stack when its ready if it did, it would randomly appear in middle of the queue. So any of the `webapis pushes the callbacks onto task queue` when its done.
 
 ### event loop
 
 Event loop has the one simple job. Its job is to look at the stack and look at the task queue. **If the stack is empty**,it takes the first thing on the queue and pushes it onto the stack which effectively runs it.
 
-:::important
-Event loop pushes the callback onto stack, only when its empty.
-:::
+>Important:  
+>Event loop pushes the callback onto stack, only when its empty.
 
-<img alt="event loop" src={useBaseUrl("assets/event1.png")} />
-<img alt="Event loop" src={useBaseUrl("assets/event2.png")} />
+![e1](https://i.imgur.com/P7R16zR.png)
+![e2](https://i.imgur.com/CiGP5JA.png)
 
-:::note
-AJAX requests, DOM, Event Listeners, setTimeOut etc are handled by Web APIs. [list of web apis](https://developer.mozilla.org/en-US/docs/Web/API)
-:::
+>Note:  
+>AJAX requests, DOM, Event Listeners, setTimeOut etc are handled by Web APIs. [list of web apis](https://developer.mozilla.org/en-US/docs/Web/API)
+
 
 > check video on [event loops](https://www.youtube.com/watch?v=8aGhZQkoFbQ&feature=youtu.be) for more info.
 
